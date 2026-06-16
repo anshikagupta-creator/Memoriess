@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Friendship Memory Book</title>
+<style>
+html, body{
+  width:100%;
+  height:100%;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+}
+
+/* MAIN BACKGROUND THEME */
+body{
+  font-family: Georgia, serif;
+  background: radial-gradient(circle at top, #0a1430, #000000);
+  color:#fff;
+  min-height:100vh;
+  min-height:100dvh;
+}
+
+/* glowing stars */
+body::before{
+content:"";
+position:fixed;
+width:300%;
+height:300%;
+background-image: radial-gradient(rgba(120,180,255,0.15) 1px, transparent 1px);
+background-size:80px 80px;
+animation:move 60s linear infinite;
+opacity:0.25;
+}
+
+@keyframes move{
+from{transform:translate(0,0);}
+to{transform:translate(-300px,200px);}
+}
+
+/* container */
+.book{
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+
+/* pages */
+.page{
+position:absolute;
+width:88%;
+max-width:460px;
+height:72vh;
+
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(20px);
+border-radius:25px;
+border:1px solid rgba(120,180,255,0.2);
+
+display:none;
+flex-direction:column;
+justify-content:center;
+text-align:center;
+padding:25px;
+
+box-shadow:0 0 80px rgba(0,0,0,0.8);
+
+animation:fade 0.6s ease;
+}
+
+.page.active{
+display:flex;
+}
+
+@keyframes fade{
+from{opacity:0; transform:scale(0.9);}
+to{opacity:1; transform:scale(1);}
+}
+
+/* heading */
+h2{
+font-size:1.25rem;
+color:#7ec8ff;
+margin-bottom:20px;
+text-shadow:0 0 15px rgba(126,200,255,0.4);
+}
+
+/* text */
+.text{
+font-size:1rem;
+line-height:1.9;
+white-space:pre-line;
+color:#e6f2ff;
+}
+
+/* button */
+button{
+margin-top:25px;
+padding:10px 18px;
+border-radius:30px;
+border:1px solid #7ec8ff;
+background:transparent;
+color:#7ec8ff;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#7ec8ff;
+color:#000;
+transform:scale(1.05);
+box-shadow:0 0 20px #7ec8ff;
+}
+
+/* FINAL REVEAL */
+.reveal{
+text-align:center;
+animation:pop 1.2s ease;
+}
+
+@keyframes pop{
+from{transform:scale(0.7);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+.big{
+font-size:2.6rem;
+color:#ffd36b;
+text-shadow:0 0 35px rgba(255,210,120,0.7);
+}
+
+.small{
+margin-top:20px;
+color:#cfd8ff;
+line-height:1.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="book">
+
+<!-- 1 -->
+<div class="page active" id="p1">
+<h2>🤝 First Connection</h2>
+<div class="text">It all started randomly… no expectations, no plan… but that moment changed everything.</div>
+<button onclick="next(1)">NEXT</button>
+</div>
+
+<!-- 2 -->
+<div class="page" id="p2">
+<h2>😂 Endless Talks</h2>
+<div class="text">We talked about everything and nothing… still it felt complete.</div>
+<button onclick="next(2)">NEXT</button>
+</div>
+
+<!-- 3 -->
+<div class="page" id="p3">
+<h2>📸 Memories</h2>
+<div class="text">Some memories are not captured in photos… they are captured in heart.</div>
+<button onclick="next(3)">NEXT</button>
+</div>
+
+<!-- 4 -->
+<div class="page" id="p4">
+<h2>💬 Comfort Zone</h2>
+<div class="text">No judgment. No filters. Just pure comfort.</div>
+<button onclick="next(4)">NEXT</button>
+</div>
+
+<!-- 5 -->
+<div class="page" id="p5">
+<h2>🌙 Late Nights</h2>
+<div class="text">Midnight talks hit differently… everything felt real.</div>
+<button onclick="next(5)">NEXT</button>
+</div>
+
+<!-- 6 -->
+<div class="page" id="p6">
+<h2>🧠 Unreplaceable</h2>
+<div class="text">Some people become memories… but few become feelings forever.</div>
+<button onclick="next(6)">NEXT</button>
+</div>
+
+<!-- 7 -->
+<div class="page" id="p7">
+<h2>💌 The Forgotten Letter</h2>
+<div class="text">“This is not just a letter, it’s a piece of our memories.”
+Humne jo moments saath jeeye hai, vo sari yaadein.
+Har laugh, har silly fight, har late-night talk… 
+Yeh letter un sab baaton ka reflection hai jo kabhi bole nahi.
+We were more than friends, we were a whole story.
+Aur aaj bhi kahi na kahi, that story somewhere in me is still alive.</div>
+<button onclick="next(7)">NEXT</button>
+</div>
+
+<!-- 8 -->
+<div class="page" id="p8">
+<h2>✨ Moments Collector</h2>
+<div class="text"> “I never collected things… I collected moments with you.”
+Har ek laugh, har ek memory, aaj bhi yaadon mein safe hai.
+I remember everything clearly.
+Those small moments were never small for me.
+Aur aaj bhi, I live inside those memories we created together</div>
+<button onclick="next(8)">NEXT</button>
+</div>
+
+<!-- 9 -->
+<div class="page" id="p9">
+<h2>📁 Friendship Files</h2>
+<div class="text">“This is not just a friendship file, it’s a record of everything we shared; it’s memories we lived together.”
+Har ek secret, har ek laugh, har ek fight aaj bhi safe hai isme.
+We didn’t just talk, we understood each other without saying much.
+Time badal gaya, par yeh friendship file aaj bhi wahi hai.</div>
+<button onclick="next(9)">NEXT</button>
+</div>
+
+<!-- 10 -->
+<div class="page" id="p10">
+<h2>🌀 Chaos Museum</h2>
+<div class="text"> “Chaos Museum was never about order, it was about us.”
+Har memory ek jagah par bikhri hui hai, but still feels connected.
+We didn’t create perfect moments, we created real ones.
+Har moments yahan hamari kahani ka ek hissa lekar baitha hai.
+This museum is messy… just like the time we spent together.</div>
+<button onclick="next(10)">NEXT</button>
+</div>
+
+<!-- 11 -->
+<div class="page" id="p11">
+<h2>🌙 Midnight Thoughts</h2>
+<div class="text"> “At midnight, everything feels quieter, but my thoughts get louder when your mind is full of memories .”
+kabhi kabhi baaton ko rewind karti rehti hoon.
+And I realize… some people never really leave your mind.
+Bas raat unhe aur clearly yaad dila deti hai.</div>
+<button onclick="next(11)">NEXT</button>
+</div>
+
+<!-- 12 -->
+<div class="page" id="p12">
+<h2>🧠 Secret Archive</h2>
+<div class="text">“You are my closest secret achievement, the kind I never announced but always felt proud of.”
+Duniya ko shayad hum normal friends lage, but for me you are special.
+Aur yeh bond, mere liye ek silent achievement hai — only my heart knows it.</div>
+<button onclick="next(12)">NEXT</button>
+</div>
+
+<!-- 13 -->
+<div class="page" id="p13">
+<h2>❤️ Final Letter</h2>
+<div class="text">“The Final Letter is not the end… it’s everything we never said, but always felt.”
+And for me, that is enough to keep this bond alive forever.
+This is all moments we live with us.</div>
+<button onclick="next(13)">NEXT</button>
+</div>
+
+<!-- 14 -->
+<div class="page" id="p14">
+<h2>💫 One Last Moment</h2>
+<div class="text">Something special is waiting…</div>
+<button onclick="next(14)">REVEAL</button>
+</div>
+
+<!-- FINAL -->
+<div class="page" id="p15">
+<div class="reveal">
+<div class="big">🎂 HAPPY BIRTHDAY DHRUV 🎂</div>
+<div class="small">
+And if someday you forget how special you are…<br>
+read this again ❤️
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+  function typeText(element, text, speed = 25) {
+  element.innerHTML = "";
+  let i = 0;
+
+  function typing() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+
+  typing();
+}
+  function next(n){
+  let cur=document.getElementById("p"+n);
+  let nxt=document.getElementById("p"+(n+1));
+
+  cur.classList.remove("active");
+
+  if(nxt){
+    nxt.classList.add("active");
+
+    let textBox = nxt.querySelector(".text");
+    if(textBox){
+      let text = textBox.innerText;
+      typeText(textBox, text, 20);
+    }
+  }
+}
+</script>
+
+</body>
+</html>
